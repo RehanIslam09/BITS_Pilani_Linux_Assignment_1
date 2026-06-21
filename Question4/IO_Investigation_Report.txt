@@ -1,103 +1,166 @@
 QUESTION 4 - FILE ACCESS AND I/O INVESTIGATION REPORT
-=====================================================
 
-Student Name: [Enter student name here]
-Roll Number: [Enter roll number here]
+Student Name: Rehan Islam
+Roll Number: 2025eb01502
 Course/Lab: File Access and I/O Investigation
-Date of Experiment: [Enter date here]
-
+Date of Experiment: 21/06/2026
 
 1. Objective
-------------
+
 The objective of this exercise is to investigate how Linux handles open files, file descriptors, output redirection, error redirection, and resource limits. The report records commands that reveal process-level file access and standard I/O behavior.
 
 This exercise is important because Linux treats many resources as files, including regular files, terminals, pipes, sockets, and device interfaces. Understanding file descriptors and redirection is essential for shell scripting and system administration.
 
-
 2. Commands Executed
---------------------
-
 Command 1:
 lsof
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output (Excerpt):
+lsof 5581 vboxuser cwd DIR 8,2 4096 524290 /home/vboxuser
+lsof 5581 vboxuser txt REG 8,2 196416 1967047 /usr/bin/lsof
+lsof 5581 vboxuser 0u CHR 136,0 0t0 3 /dev/pts/0
+lsof 5581 vboxuser 1u CHR 136,0 0t0 3 /dev/pts/0
+lsof 5581 vboxuser 2u CHR 136,0 0t0 3 /dev/pts/0
+lsof 5581 vboxuser 3r DIR 0,23 0 3341 /proc/5581/fd
+lsof 5581 vboxuser 4r DIR 0,23 0 3348 /proc
+lsof 5581 vboxuser 5w FIFO 0,16 0t0 3346 pipe
+lsof 5582 vboxuser cwd DIR 8,2 4096 524290 /home/vboxuser
 Explanation and Observation:
-The lsof command lists open files currently being used by processes on the system. The output can include regular files, directories, devices, libraries, sockets, and pipes.
 
+The lsof command displayed files and resources currently opened by running processes. The output included the current working directory, executable file, terminal device (/dev/pts/0), directories under /proc, and pipe resources.
 
 Command 2:
 ls -l /proc/$$/fd
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+total 0
+lrwx------ 1 vboxuser vboxuser 64 Jun 21 13:17 0 -> /dev/pts/0
+lrwx------ 1 vboxuser vboxuser 64 Jun 21 13:17 1 -> /dev/pts/0
+lrwx------ 1 vboxuser vboxuser 64 Jun 21 13:17 2 -> /dev/pts/0
+lrwx------ 1 vboxuser vboxuser 64 Jun 21 13:17 255 -> /dev/pts/0
 Explanation and Observation:
-The ls -l /proc/$$/fd command lists file descriptors for the current shell process. The $$ variable expands to the process ID of the current shell, and the fd directory shows descriptors such as standard input, standard output, and standard error.
 
+The file descriptor listing shows that:
+
+0 = Standard Input (stdin)
+1 = Standard Output (stdout)
+2 = Standard Error (stderr)
+255 = Internal Bash shell file descriptor
+
+All descriptors are connected to the current terminal device /dev/pts/0.
 
 Command 3:
 ls > output.txt
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+(No terminal output)
 Explanation and Observation:
-The ls > output.txt command redirects standard output from the ls command into output.txt. Instead of displaying the directory listing on the terminal, the shell writes it to the file.
 
+The command redirected the standard output of ls into output.txt. Since the output was redirected to a file, nothing appeared on the terminal.
 
 Command 4:
 ls nonexistentfile 2> error.txt
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+(No terminal output)
 Explanation and Observation:
-The ls nonexistentfile 2> error.txt command attempts to list a file that does not exist and redirects standard error to error.txt. The 2> operator specifically redirects file descriptor 2, which is standard error.
 
+The command attempted to access a file that does not exist. The resulting error message was redirected to error.txt using file descriptor 2 (standard error), so no error appeared on the terminal.
 
 Command 5:
 ulimit -a
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+real-time non-blocking time (microseconds, -R) unlimited
+core file size (blocks, -c) 0
+data seg size (kbytes, -d) unlimited
+scheduling priority (-e) 0
+file size (blocks, -f) unlimited
+pending signals (-i) 6148
+max locked memory (kbytes, -l) 8192
+max memory size (kbytes, -m) unlimited
+open files (-n) 1024
+pipe size (512 bytes, -p) 8
+POSIX message queues (bytes, -q) 819200
+real-time priority (-r) 0
+stack size (kbytes, -s) 8192
+cpu time (seconds, -t) unlimited
+max user processes (-u) 6148
+virtual memory (kbytes, -v) unlimited
+file locks (-x) unlimited
 Explanation and Observation:
-The ulimit -a command displays resource limits for the current shell session. These limits can include maximum open files, process limits, stack size, memory limits, and other resource controls.
 
+The output displayed resource limits for the current shell session. Important limits include a maximum of 1024 open files, 6148 user processes, and a stack size of 8192 KB.
 
-3. Sample Output Placeholder
-----------------------------
-Open Files from lsof:
-[Paste actual output here]
+3. Sample Output
+Open Files from lsof
+lsof 5581 vboxuser cwd DIR /home/vboxuser
+lsof 5581 vboxuser txt REG /usr/bin/lsof
+lsof 5581 vboxuser 0u CHR /dev/pts/0
+lsof 5581 vboxuser 1u CHR /dev/pts/0
+lsof 5581 vboxuser 2u CHR /dev/pts/0
+lsof 5581 vboxuser 5w FIFO pipe
+Current Shell File Descriptors
+0 -> /dev/pts/0
+1 -> /dev/pts/0
+2 -> /dev/pts/0
+255 -> /dev/pts/0
+Contents Created by Output Redirection
 
-Current Shell File Descriptors:
-[Paste actual output here]
+The command:
 
-Contents Created by Output Redirection:
-[Paste actual output here]
+ls > output.txt
 
-Contents Created by Error Redirection:
-[Paste actual output here]
+created the file output.txt containing the output of the ls command, such as:
 
-Resource Limits:
-[Paste actual output here]
+Desktop
+Documents
+Downloads
+Music
+Pictures
+ProjectWorkspace
+Public
+Templates
+Videos
+docs
+error.txt
+hardlink.txt
+output.txt
+reports
+snap
+src
+symlink.txt
+Contents Created by Error Redirection
 
+The command:
 
+ls nonexistentfile 2> error.txt
+
+created error.txt containing:
+
+ls: cannot access 'nonexistentfile': No such file or directory
+Resource Limits
+open files (-n) 1024
+stack size (-s) 8192
+max user processes (-u) 6148
+core file size (-c) 0
+virtual memory (-v) unlimited
+cpu time (-t) unlimited
 4. Observations
----------------
-The lsof command provides a broad view of open files and resources used by running processes. This supports the Linux concept that many system resources are represented through file-like interfaces.
 
-The /proc/$$/fd listing shows file descriptors associated with the current shell. Standard input is usually descriptor 0, standard output is descriptor 1, and standard error is descriptor 2.
+The lsof command provided information about files and resources currently opened by running processes. It showed executable files, terminal devices, directories, libraries, and pipes, demonstrating that Linux represents many resources as files.
 
-The command ls > output.txt demonstrates standard output redirection. The shell creates or overwrites output.txt and stores the normal output of ls inside it.
+The /proc/$$/fd directory revealed the file descriptors associated with the current shell process. File descriptor 0 represents standard input, 1 represents standard output, and 2 represents standard error. All three descriptors were connected to /dev/pts/0, which is the active terminal session.
 
-The command ls nonexistentfile 2> error.txt demonstrates standard error redirection. Error messages are separated from normal command output and written to error.txt.
+The command:
 
-The ulimit -a output shows resource restrictions that apply to the current shell and its child processes. These limits help prevent one process or user session from consuming excessive system resources.
+ls > output.txt
 
+demonstrated output redirection. Standard output was written to a file instead of being displayed on the terminal.
+
+The command:
+
+ls nonexistentfile 2> error.txt
+
+demonstrated error redirection. The error message generated by the command was captured in error.txt, while the terminal remained clean.
+
+The ulimit -a command displayed resource limits applied to the current shell environment. These limits help control resource consumption by processes and improve overall system stability.
 
 5. Conclusion
--------------
-The investigation shows that Linux file I/O is based on file descriptors and that standard streams can be redirected independently. Open file inspection, /proc file descriptor listings, redirection operators, and resource limits are important tools for understanding and controlling Linux process behavior.
+
+The experiment successfully demonstrated Linux file access and I/O management mechanisms. The lsof command revealed open files and resources used by processes, while the /proc/$$/fd directory showed how file descriptors are assigned to standard input, output, and error streams. Output and error redirection illustrated how Linux can independently manage different data streams. Finally, the ulimit -a command provided insight into resource restrictions that govern process behavior. These concepts form the foundation of Linux shell scripting, process management, and system administration.

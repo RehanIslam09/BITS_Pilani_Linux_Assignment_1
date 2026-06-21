@@ -1,116 +1,124 @@
 QUESTION 1 - LINUX ENVIRONMENT VERIFICATION REPORT
-==================================================
 
-Student Name: [Enter student name here]
-Roll Number: [Enter roll number here]
+Student Name: Rehan Islam
+Roll Number: 2025eb01502
 Course/Lab: Linux Environment Verification
-Date of Experiment: [Enter date here]
-
+Date of Experiment: 21/06/2026
 
 1. Objective
-------------
+
 The objective of this exercise is to verify the basic Linux user environment and confirm that the system is ready for command-line work. The report records the current username, group membership, active shell, present working directory, file listing details, and network connectivity status.
 
 This verification is important because Linux administration and development tasks depend on knowing the user context, access permissions, shell environment, current directory, and whether the machine can reach external network resources.
 
-
 2. Commands Executed
---------------------
-
 Command 1:
 whoami
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+vboxuser
 Explanation and Observation:
-The whoami command displays the username of the currently logged-in user. The observed output should be recorded as the active Linux username for this lab session.
 
+The whoami command displays the username of the currently logged-in user. The active user for this session is vboxuser.
 
 Command 2:
 groups
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+vboxuser adm cdrom sudo dip plugdev users lpadmin lxd
 Explanation and Observation:
-The groups command lists all groups associated with the current user account. The output helps identify the permissions and administrative capabilities available to the user through group membership.
 
+The groups command lists all groups associated with the current user account. The user belongs to several groups, including sudo, which indicates administrative privileges.
 
 Command 3:
 echo $SHELL
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+/bin/bash
 Explanation and Observation:
-The echo $SHELL command prints the path of the user's default shell environment. This confirms whether the user is using a shell such as Bash, Zsh, or another command interpreter.
 
+The default shell for the user is Bash (/bin/bash). Bash is one of the most commonly used Linux command interpreters.
 
 Command 4:
 pwd
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+/home/vboxuser
 Explanation and Observation:
-The pwd command prints the present working directory. This confirms the exact location in the Linux file system where commands are being executed.
 
+The current working directory is the home directory of the user, located at /home/vboxuser.
 
 Command 5:
 ls -la
-
-Sample Output Placeholder:
-[Paste actual output here]
-
+Output:
+total 76
+drwxr-x--- 16 vboxuser vboxuser 4096 Jun 21 13:01 .
+drwxr-xr-x  3 root     root     4096 Jun 21 12:21 ..
+-rw-r--r--  1 vboxuser vboxuser  220 Feb 13 12:16 .bash_logout
+-rw-r--r--  1 vboxuser vboxuser 3771 Feb 13 12:16 .bashrc
+drwx------ 13 vboxuser vboxuser 4096 Jun 21 13:01 .cache
+drwx------ 12 vboxuser vboxuser 4096 Jun 21 13:01 .config
+drwx------  2 vboxuser vboxuser 4096 Jun 21 13:01 .gnupg
+drwxrwxr-x  4 vboxuser vboxuser 4096 Jun 21 13:00 .local
+-rw-r--r--  1 vboxuser vboxuser  807 Feb 13 12:16 .profile
+drwx------  2 vboxuser vboxuser 4096 Jun 21 13:00 .ssh
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Desktop
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Documents
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Downloads
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Music
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Pictures
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Public
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Templates
+drwxr-xr-x  2 vboxuser vboxuser 4096 Jun 21 13:00 Videos
+drwx------  4 vboxuser vboxuser 4096 Jun 21 13:00 snap
 Explanation and Observation:
-The ls -la command lists all files and directories, including hidden entries, in long format. The output shows permissions, ownership, file size, modification time, and file names in the current directory.
 
+The command displays detailed information about files and directories, including hidden files. The output shows ownership, permissions, file sizes, and modification dates.
 
 Command 6:
 ping -c 4 google.com
+Output:
+PING google.com (142.251.220.110) 56(84) bytes of data.
+64 bytes from hkg07s52-in-f14.1e100.net (142.251.220.110): icmp_seq=1 ttl=64 time=16.7 ms
+64 bytes from hkg07s52-in-f14.1e100.net (142.251.220.110): icmp_seq=2 ttl=64 time=9.72 ms
+64 bytes from hkg07s52-in-f14.1e100.net (142.251.220.110): icmp_seq=3 ttl=64 time=20.6 ms
+64 bytes from hkg07s52-in-f14.1e100.net (142.251.220.110): icmp_seq=4 ttl=64 time=15.1 ms
 
-Sample Output Placeholder:
-[Paste actual output here]
-
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3008ms
+rtt min/avg/max/mdev = 9.716/15.525/20.594/3.904 ms
 Explanation and Observation:
-The ping -c 4 google.com command sends four ICMP echo requests to google.com. Successful replies indicate that DNS resolution and basic external network connectivity are working.
 
+The system successfully sent and received all four ICMP packets. This confirms proper DNS resolution and internet connectivity.
 
-3. Sample Output Placeholder
-----------------------------
-Username:
-[Paste actual output here]
-
-Groups:
-[Paste actual output here]
-
-Current Shell:
-[Paste actual output here]
-
-Working Directory:
-[Paste actual output here]
-
-File Listing:
-[Paste actual output here]
-
-Network Connectivity Test:
-[Paste actual output here]
-
-
+3. Sample Output
+Username
+vboxuser
+Groups
+vboxuser adm cdrom sudo dip plugdev users lpadmin lxd
+Current Shell
+/bin/bash
+Working Directory
+/home/vboxuser
+File Listing
+total 76
+drwxr-x--- 16 vboxuser vboxuser 4096 Jun 21 13:01 .
+drwxr-xr-x  3 root     root     4096 Jun 21 12:21 ..
+-rw-r--r--  1 vboxuser vboxuser 220 Feb 13 12:16 .bash_logout
+-rw-r--r--  1 vboxuser vboxuser 3771 Feb 13 12:16 .bashrc
+...
+drwx------ 4 vboxuser vboxuser 4096 Jun 21 13:00 snap
+Network Connectivity Test
+4 packets transmitted, 4 received, 0% packet loss
+rtt min/avg/max/mdev = 9.716/15.525/20.594/3.904 ms
 4. Observations
----------------
-The user identity was verified using whoami, and group membership was checked using groups. These details help determine the access level available during the Linux session.
 
-The current shell was identified using echo $SHELL. Knowing the shell is useful because shell syntax, configuration files, and available features may vary depending on the shell being used.
+The user identity was verified using whoami, and the current username was found to be vboxuser. Group membership was checked using groups, showing membership in several groups including sudo, which provides administrative privileges.
 
-The present working directory was confirmed using pwd. This helps prevent accidental file creation or modification in the wrong location.
+The current shell was identified as /bin/bash, confirming that the Bash shell environment is being used.
 
-The ls -la command provided a detailed listing of visible and hidden files. Permissions, ownership, and directory contents can be reviewed from this output.
+The present working directory was verified as /home/vboxuser, indicating that commands were executed from the user's home directory.
 
-Network connectivity was tested using ping -c 4 google.com. The result should be used to determine whether the machine has working internet connectivity and DNS resolution.
+The ls -la command displayed both visible and hidden files along with their permissions, ownership information, and timestamps. Standard user directories such as Desktop, Documents, Downloads, Music, Pictures, Public, Templates, and Videos were present.
 
+The network connectivity test using ping -c 4 google.com was successful. All four packets were received with 0% packet loss, confirming that both DNS resolution and internet connectivity were functioning correctly.
 
 5. Conclusion
--------------
-The Linux environment verification process confirms the active user account, user groups, shell, working directory, file listing information, and network connectivity. These checks provide a baseline understanding of the system environment before performing further Linux file system, permission, storage, and I/O tasks.
+
+The Linux environment verification process was successfully completed. The active user account was identified as vboxuser, the user's group memberships were verified, the default shell was confirmed as /bin/bash, and the working directory was found to be /home/vboxuser. A detailed file listing of the home directory was obtained, and the network connectivity test showed successful communication with google.com with 0% packet loss. Therefore, the Linux system is properly configured and ready for further laboratory exercises involving file systems, permissions, storage management, and command-line operations.
