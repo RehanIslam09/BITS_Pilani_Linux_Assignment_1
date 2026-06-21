@@ -1,0 +1,175 @@
+QUESTION 3 - FILE SYSTEM AND LINK ANALYSIS REPORT
+
+Student Name: Rehan Islam
+Roll Number: 2025eb01502
+Course/Lab: File System and Link Analysis
+Date of Experiment: 21/06/2026
+
+1. Objective
+
+The objective of this exercise is to analyze Linux hard links and symbolic links. The report compares inode numbers, file metadata, link behavior, and the result of deleting the original file after links have been created.
+
+This experiment is important for understanding how Linux file names relate to inodes and how different types of links behave in the file system.
+
+2. Commands Executed
+Command 1:
+touch original.txt
+Output:
+(No output – command executed successfully)
+Explanation and Observation:
+
+The command created an empty file named original.txt. Since the file did not previously exist, a new file with size 0 bytes was created.
+
+Command 2:
+ln original.txt hardlink.txt
+Output:
+(No output – command executed successfully)
+Explanation and Observation:
+
+A hard link named hardlink.txt was created. Both original.txt and hardlink.txt point to the same inode and therefore represent the same file data.
+
+Command 3:
+ln -s original.txt symlink.txt
+Output:
+(No output – command executed successfully)
+Explanation and Observation:
+
+A symbolic link named symlink.txt was created. The symbolic link stores the pathname original.txt rather than sharing the same inode.
+
+Command 4:
+ls -li
+Output:
+524810  -rw-rw-r-- 2 vboxuser vboxuser 0 Jun 21 13:12 hardlink.txt
+524812  -rw-rw-r-- 2 vboxuser vboxuser 0 Jun 21 13:12 original.txt
+524813  lrwxrwxrwx 1 vboxuser vboxuser 12 Jun 21 13:12 symlink.txt -> original.txt
+Explanation and Observation:
+
+The listing shows inode numbers and permissions. The hard link and original file are associated with the same file data and have a link count of 2, while the symbolic link is a separate file system object.
+
+Command 5:
+stat original.txt
+Output:
+File: original.txt
+Size: 0          Blocks: 0          IO Block: 4096 regular empty file
+Device: 8,2      Inode: 524812      Links: 2
+Access: (0664/-rw-rw-r--)  Uid: (1000/vboxuser)
+Gid: (1000/vboxuser)
+Access: 2026-06-21 13:12:30.229553169 +0000
+Modify: 2026-06-21 13:12:30.229553169 +0000
+Change: 2026-06-21 13:12:43.441680642 +0000
+Birth : 2026-06-21 13:12:30.229553169 +0000
+Explanation and Observation:
+
+The output provides metadata for original.txt, including file size, inode number, permissions, owner, timestamps, and a link count of 2.
+
+Command 6:
+stat hardlink.txt
+Output:
+File: hardlink.txt
+Size: 0          Blocks: 0          IO Block: 4096 regular empty file
+Device: 8,2      Inode: 524812      Links: 2
+Access: (0664/-rw-rw-r--)  Uid: (1000/vboxuser)
+Gid: (1000/vboxuser)
+Access: 2026-06-21 13:12:30.229553169 +0000
+Modify: 2026-06-21 13:12:30.229553169 +0000
+Change: 2026-06-21 13:12:43.441680642 +0000
+Birth : 2026-06-21 13:12:30.229553169 +0000
+Explanation and Observation:
+
+The metadata is identical to original.txt, including the inode number (524812) and link count (2). This confirms that both names refer to the same inode.
+
+Command 7:
+stat symlink.txt
+Output:
+File: symlink.txt -> original.txt
+Size: 12         Blocks: 0          IO Block: 4096 symbolic link
+Device: 8,2      Inode: 524813      Links: 1
+Access: (0777/lrwxrwxrwx) Uid: (1000/vboxuser)
+Gid: (1000/vboxuser)
+Access: 2026-06-21 13:12:53.190845651 +0000
+Modify: 2026-06-21 13:12:53.197785080 +0000
+Change: 2026-06-21 13:12:53.197785080 +0000
+Birth : 2026-06-21 13:12:53.197785080 +0000
+Explanation and Observation:
+
+The symbolic link has its own inode (524813) and stores the pathname original.txt. It is identified as a symbolic link rather than a regular file.
+
+Command 8:
+rm original.txt
+Output:
+(No output – command executed successfully)
+Explanation and Observation:
+
+The filename original.txt was removed. However, the file data remains because hardlink.txt still references the same inode.
+
+Command 9:
+ls -li
+Output:
+524810  -rw-rw-r-- 1 vboxuser vboxuser 0 Jun 21 13:12 hardlink.txt
+524813  lrwxrwxrwx 1 vboxuser vboxuser 12 Jun 21 13:12 symlink.txt -> original.txt
+Explanation and Observation:
+
+After deletion, hardlink.txt remains available. The symbolic link still exists but points to a file path that no longer exists, making it a broken link.
+
+Command 10:
+cat hardlink.txt
+Output:
+(No output – file is empty)
+Explanation and Observation:
+
+The file remains readable because the hard link still points to the original inode. Since the file is empty, no content is displayed.
+
+Command 11:
+cat symlink.txt
+Output:
+cat: symlink.txt: No such file or directory
+Explanation and Observation:
+
+The command fails because the symbolic link references original.txt, which was deleted. The symbolic link is therefore broken.
+
+3. Sample Output
+Initial Link Listing
+524810  -rw-rw-r-- 2 vboxuser vboxuser 0 Jun 21 13:12 hardlink.txt
+524812  -rw-rw-r-- 2 vboxuser vboxuser 0 Jun 21 13:12 original.txt
+524813  lrwxrwxrwx 1 vboxuser vboxuser 12 Jun 21 13:12 symlink.txt -> original.txt
+Metadata for original.txt
+Inode: 524812
+Links: 2
+Permissions: -rw-rw-r--
+Owner: vboxuser
+Metadata for hardlink.txt
+Inode: 524812
+Links: 2
+Permissions: -rw-rw-r--
+Owner: vboxuser
+Metadata for symlink.txt
+Inode: 524813
+Links: 1
+Type: symbolic link
+Target: original.txt
+Listing After Removing original.txt
+524810  -rw-rw-r-- 1 vboxuser vboxuser 0 Jun 21 13:12 hardlink.txt
+524813  lrwxrwxrwx 1 vboxuser vboxuser 12 Jun 21 13:12 symlink.txt -> original.txt
+Reading hardlink.txt
+(No output – file is empty)
+Reading symlink.txt
+cat: symlink.txt: No such file or directory
+4. Observations
+
+The inode information confirms that original.txt and hardlink.txt refer to the same underlying file. Before deletion, both files had a link count of 2, indicating two directory entries referencing the same inode.
+
+The symbolic link symlink.txt had a different inode number and was identified as a symbolic link. Unlike a hard link, it stored only the pathname of the target file.
+
+The stat command showed that the hard link and original file shared identical metadata, including inode number, permissions, ownership, and timestamps.
+
+After deleting original.txt, the link count for the inode decreased from 2 to 1, but hardlink.txt continued to function because it still referenced the inode.
+
+The symbolic link became broken after the original file was removed. Attempting to access it produced the error message:
+
+cat: symlink.txt: No such file or directory
+
+This clearly demonstrates the difference between hard links and symbolic links.
+
+5. Conclusion
+
+The experiment successfully demonstrated the behavior of hard links and symbolic links in Linux. Hard links share the same inode as the original file and continue to function even after one filename is removed. Symbolic links are separate filesystem objects with their own inode numbers and depend on the existence of the target pathname. When the original file was deleted, the hard link remained usable, whereas the symbolic link became broken. This experiment highlights the relationship between filenames, inodes, and link management in the Linux file system.

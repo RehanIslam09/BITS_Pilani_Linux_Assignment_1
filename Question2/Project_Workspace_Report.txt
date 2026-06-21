@@ -1,0 +1,135 @@
+QUESTION 2 - SECURE PROJECT WORKSPACE SETUP REPORT
+==================================================
+
+Student Name: [Enter student name here]
+Roll Number: [Enter roll number here]
+Course/Lab: Secure Project Workspace Setup
+Date of Experiment: [Enter date here]
+
+
+1. Objective
+------------
+The objective of this exercise is to create a project workspace and apply Linux file permissions to secure project directories. The report examines directory structure, ownership details, default permission behavior, umask value, and the effect of chmod on directory access.
+
+This task demonstrates how Linux permissions can protect project files by controlling read, write, and execute access for the owner, group, and others.
+
+
+2. Commands Executed
+--------------------
+
+Command 1:
+mkdir ProjectWorkspace
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The mkdir ProjectWorkspace command creates a new directory named ProjectWorkspace. If the command executes successfully, it usually produces no output and the directory is created in the current working directory.
+
+
+Command 2:
+mkdir docs src reports
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The mkdir docs src reports command creates three directories named docs, src, and reports. These directories represent common areas for documentation, source code, and report files.
+
+
+Command 3:
+ls -ld ProjectWorkspace
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls -ld ProjectWorkspace command displays detailed information about the ProjectWorkspace directory itself instead of listing its contents. The output shows directory permissions, owner, group, size, timestamp, and directory name.
+
+
+Command 4:
+ls -l
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls -l command displays a long-format listing of files and directories in the current location. This output is used to observe the initial permissions and ownership of the newly created directories.
+
+
+Command 5:
+umask
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The umask command displays the default permission mask used when new files and directories are created. The umask value explains why newly created directories may not receive full default permissions.
+
+
+Command 6:
+chmod 750 docs
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The chmod 750 docs command changes the permissions of the docs directory. The owner receives read, write, and execute permissions; the group receives read and execute permissions; others receive no permissions.
+
+
+Command 7:
+chmod 700 reports
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The chmod 700 reports command restricts the reports directory to the owner only. The owner receives read, write, and execute permissions, while group members and others receive no access.
+
+
+Command 8:
+ls -l
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The final ls -l command verifies the permission changes made to docs and reports. The output should be compared with the earlier ls -l output to identify the before-and-after permission differences.
+
+
+3. Sample Output Placeholder
+----------------------------
+Directory Creation Output:
+[Paste actual output here]
+
+ProjectWorkspace Directory Details:
+[Paste actual output here]
+
+Initial Directory Listing:
+[Paste actual output here]
+
+Umask Value:
+[Paste actual output here]
+
+Directory Listing After chmod:
+[Paste actual output here]
+
+
+4. Observations
+---------------
+The ProjectWorkspace directory was created as the main workspace for project-related files. The docs, src, and reports directories provide a simple project structure for organizing documentation, source code, and submitted output.
+
+The initial ls -l output records the permissions assigned by the system at creation time. These permissions are influenced by the current umask value.
+
+The umask output identifies which permission bits are removed from the default permission set when new files or directories are created. This is important for understanding default access control behavior.
+
+After chmod 750 docs, the docs directory becomes accessible to the owner and partly accessible to the group, while excluding all other users. This supports controlled collaboration.
+
+After chmod 700 reports, the reports directory becomes private to the owner. This is useful for protecting confidential reports, drafts, or assessment material from other users on the same system.
+
+Ownership details shown by ls -l and ls -ld identify the user and group associated with each directory. These details are essential for interpreting permission behavior correctly.
+
+
+5. Conclusion
+-------------
+The secure workspace setup demonstrates how Linux directories are created, inspected, and protected using permission commands. By checking umask and applying chmod, the workspace can be configured to reduce unauthorized access while still supporting appropriate owner and group usage.

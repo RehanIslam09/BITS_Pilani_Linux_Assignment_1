@@ -1,0 +1,116 @@
+QUESTION 1 - LINUX ENVIRONMENT VERIFICATION REPORT
+==================================================
+
+Student Name: [Enter student name here]
+Roll Number: [Enter roll number here]
+Course/Lab: Linux Environment Verification
+Date of Experiment: [Enter date here]
+
+
+1. Objective
+------------
+The objective of this exercise is to verify the basic Linux user environment and confirm that the system is ready for command-line work. The report records the current username, group membership, active shell, present working directory, file listing details, and network connectivity status.
+
+This verification is important because Linux administration and development tasks depend on knowing the user context, access permissions, shell environment, current directory, and whether the machine can reach external network resources.
+
+
+2. Commands Executed
+--------------------
+
+Command 1:
+whoami
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The whoami command displays the username of the currently logged-in user. The observed output should be recorded as the active Linux username for this lab session.
+
+
+Command 2:
+groups
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The groups command lists all groups associated with the current user account. The output helps identify the permissions and administrative capabilities available to the user through group membership.
+
+
+Command 3:
+echo $SHELL
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The echo $SHELL command prints the path of the user's default shell environment. This confirms whether the user is using a shell such as Bash, Zsh, or another command interpreter.
+
+
+Command 4:
+pwd
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The pwd command prints the present working directory. This confirms the exact location in the Linux file system where commands are being executed.
+
+
+Command 5:
+ls -la
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls -la command lists all files and directories, including hidden entries, in long format. The output shows permissions, ownership, file size, modification time, and file names in the current directory.
+
+
+Command 6:
+ping -c 4 google.com
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ping -c 4 google.com command sends four ICMP echo requests to google.com. Successful replies indicate that DNS resolution and basic external network connectivity are working.
+
+
+3. Sample Output Placeholder
+----------------------------
+Username:
+[Paste actual output here]
+
+Groups:
+[Paste actual output here]
+
+Current Shell:
+[Paste actual output here]
+
+Working Directory:
+[Paste actual output here]
+
+File Listing:
+[Paste actual output here]
+
+Network Connectivity Test:
+[Paste actual output here]
+
+
+4. Observations
+---------------
+The user identity was verified using whoami, and group membership was checked using groups. These details help determine the access level available during the Linux session.
+
+The current shell was identified using echo $SHELL. Knowing the shell is useful because shell syntax, configuration files, and available features may vary depending on the shell being used.
+
+The present working directory was confirmed using pwd. This helps prevent accidental file creation or modification in the wrong location.
+
+The ls -la command provided a detailed listing of visible and hidden files. Permissions, ownership, and directory contents can be reviewed from this output.
+
+Network connectivity was tested using ping -c 4 google.com. The result should be used to determine whether the machine has working internet connectivity and DNS resolution.
+
+
+5. Conclusion
+-------------
+The Linux environment verification process confirms the active user account, user groups, shell, working directory, file listing information, and network connectivity. These checks provide a baseline understanding of the system environment before performing further Linux file system, permission, storage, and I/O tasks.

@@ -1,0 +1,103 @@
+QUESTION 4 - FILE ACCESS AND I/O INVESTIGATION REPORT
+=====================================================
+
+Student Name: [Enter student name here]
+Roll Number: [Enter roll number here]
+Course/Lab: File Access and I/O Investigation
+Date of Experiment: [Enter date here]
+
+
+1. Objective
+------------
+The objective of this exercise is to investigate how Linux handles open files, file descriptors, output redirection, error redirection, and resource limits. The report records commands that reveal process-level file access and standard I/O behavior.
+
+This exercise is important because Linux treats many resources as files, including regular files, terminals, pipes, sockets, and device interfaces. Understanding file descriptors and redirection is essential for shell scripting and system administration.
+
+
+2. Commands Executed
+--------------------
+
+Command 1:
+lsof
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The lsof command lists open files currently being used by processes on the system. The output can include regular files, directories, devices, libraries, sockets, and pipes.
+
+
+Command 2:
+ls -l /proc/$$/fd
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls -l /proc/$$/fd command lists file descriptors for the current shell process. The $$ variable expands to the process ID of the current shell, and the fd directory shows descriptors such as standard input, standard output, and standard error.
+
+
+Command 3:
+ls > output.txt
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls > output.txt command redirects standard output from the ls command into output.txt. Instead of displaying the directory listing on the terminal, the shell writes it to the file.
+
+
+Command 4:
+ls nonexistentfile 2> error.txt
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ls nonexistentfile 2> error.txt command attempts to list a file that does not exist and redirects standard error to error.txt. The 2> operator specifically redirects file descriptor 2, which is standard error.
+
+
+Command 5:
+ulimit -a
+
+Sample Output Placeholder:
+[Paste actual output here]
+
+Explanation and Observation:
+The ulimit -a command displays resource limits for the current shell session. These limits can include maximum open files, process limits, stack size, memory limits, and other resource controls.
+
+
+3. Sample Output Placeholder
+----------------------------
+Open Files from lsof:
+[Paste actual output here]
+
+Current Shell File Descriptors:
+[Paste actual output here]
+
+Contents Created by Output Redirection:
+[Paste actual output here]
+
+Contents Created by Error Redirection:
+[Paste actual output here]
+
+Resource Limits:
+[Paste actual output here]
+
+
+4. Observations
+---------------
+The lsof command provides a broad view of open files and resources used by running processes. This supports the Linux concept that many system resources are represented through file-like interfaces.
+
+The /proc/$$/fd listing shows file descriptors associated with the current shell. Standard input is usually descriptor 0, standard output is descriptor 1, and standard error is descriptor 2.
+
+The command ls > output.txt demonstrates standard output redirection. The shell creates or overwrites output.txt and stores the normal output of ls inside it.
+
+The command ls nonexistentfile 2> error.txt demonstrates standard error redirection. Error messages are separated from normal command output and written to error.txt.
+
+The ulimit -a output shows resource restrictions that apply to the current shell and its child processes. These limits help prevent one process or user session from consuming excessive system resources.
+
+
+5. Conclusion
+-------------
+The investigation shows that Linux file I/O is based on file descriptors and that standard streams can be redirected independently. Open file inspection, /proc file descriptor listings, redirection operators, and resource limits are important tools for understanding and controlling Linux process behavior.
